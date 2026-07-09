@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Beloved</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep: #2a0e14;
+    --bg-mid: #3f141d;
+    --plate: #1a0709;
+    --frosting: #fdf6ea;
+    --layer1: #c3576c;   /* top, kecil */
+    --layer2: #9c3347;   /* tengah */
+    --layer3: #6f1d2b;   /* bawah, besar */
+    --gold: #d3a75c;
+    --flame1: #ffd25f;
+    --flame2: #ff8a3d;
+    --text-glow: #fdf1e4;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body{
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(255,225,200,0.07), transparent 40%),
+      radial-gradient(ellipse at 80% 85%, rgba(255,200,180,0.05), transparent 45%),
+      linear-gradient(180deg, var(--bg-deep), var(--bg-mid));
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Fredoka', sans-serif;
+    position: relative;
+  }
+
+  /* ambient stars */
+  .stars{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .star{
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: twinkle 2.6s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.9; transform: scale(1.3); }
+  }
+
+  .scene{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.4rem;
+    z-index: 2;
+    padding: 2rem 1.5rem;
+  }
+
+  /* ---------- CAKE ---------- */
+  .cake-wrap{
+    position: relative;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .plate{
+    width: 230px;
+    height: 18px;
+    background: linear-gradient(180deg, #4a1620, var(--plate));
+    border-radius: 50%;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.45);
+    opacity: 0;
+    transform: scale(0.6);
+    animation: plateIn 0.6s ease-out 0.1s forwards;
+  }
+
+  @keyframes plateIn{
+    to{ opacity: 1; transform: scale(1); }
+  }
+
+  .cake{
+    position: absolute;
+    bottom: 16px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .layer{
+    position: relative;
+    opacity: 0;
+    transform: translateY(-320px) rotate(-6deg);
+    border-radius: 10px 10px 6px 6px;
+  }
+
+  /* urutan DOM: besar (bawah) -> kecil (atas), disusun dengan margin negatif agar menumpuk rapi */
+  .layer3{ order: 3; }
+  .layer2{ order: 2; margin-top: -4px; }
+  .layer1{ order: 1; margin-top: -4px; }
+
+  .layer.drop{
+    animation: dropIn 0.72s cubic-bezier(.31,1.4,.55,1.05) forwards;
+  }
+
+  .layer .frosting{
+    position: absolute;
+    top: -10px;
+    left: -6px;
+    right: -6px;
+    height: 20px;
+    background: var(--frosting);
+    border-radius: 10px;
+  }
+
+  .layer .drip{
+    position: absolute;
+    bottom: -6px;
+    width: 100%;
+    height: 12px;
+    background: inherit;
+    filter: brightness(0.94);
+    clip-path: polygon(0 0,100% 0,100% 40%,88% 100%,76% 45%,64% 100%,52% 45%,40% 100%,28% 45%,16% 100%,4% 45%,0 40%);
+  }
+
+  .layer3{ /* bawah, terbesar -> maroon gelap */
+    width: 220px; height: 70px; background: var(--layer3);
+  }
+  .layer2{ /* tengah -> maroon-rose */
+    width: 170px; height: 60px; background: var(--layer2);
+  }
+  .layer1{ /* atas, terkecil -> blush lembut */
+    width: 120px; height: 50px; background: var(--layer1);
+  }
+
+  .layer3.drop{ animation-delay: 0.15s; }
+  .layer2.drop{ animation-delay: 0.55s; }
+  .layer1.drop{ animation-delay: 0.95s; }
+
+  @keyframes dropIn{
+    0%{ opacity: 0; transform: translateY(-320px) rotate(-6deg); }
+    55%{ opacity: 1; transform: translateY(8px) rotate(2deg); }
+    75%{ transform: translateY(-10px) rotate(-1deg); }
+    100%{ opacity: 1; transform: translateY(0) rotate(0deg); }
+  }
+
+  .sprinkles{
+    position: absolute;
+    inset: -4px 0 auto 0;
+    height: 10px;
+  }
+  .sprinkles span{
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 1px;
+  }
+
+  /* candle */
+  .candle-wrap{
+    position: absolute;
+    top: -30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    animation: candleIn 0.5s ease-out 1.5s forwards;
+  }
+
+  @keyframes candleIn{
+    to{ opacity: 1; }
+  }
+
+  .candle{
+    width: 12px;
+    height: 46px;
+    background: repeating-linear-gradient(180deg, var(--gold) 0 6px, #e8ac3d 6px 12px);
+    border-radius: 3px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.3) inset;
+  }
+
+  .wick{
+    width: 2px;
+    height: 8px;
+    background: #2a1c10;
+    margin-bottom: -2px;
+  }
+
+  .flame{
+    width: 14px;
+    height: 22px;
+    border-radius: 60% 60% 50% 50%;
+    background: radial-gradient(circle at 50% 70%, var(--flame1) 0%, var(--flame2) 60%, transparent 75%);
+    box-shadow: 0 0 12px 4px rgba(255,170,60,0.6), 0 0 28px 10px rgba(255,120,40,0.25);
+    transform-origin: 50% 90%;
+    animation: flicker 1.6s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  .candle-wrap.lit .flame{
+    animation: flicker 1.6s ease-in-out infinite, flameIn 0.4s ease-out 0.1s forwards;
+  }
+
+  @keyframes flameIn{
+    to{ opacity: 1; }
+  }
+
+  @keyframes flicker{
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    25% { transform: scale(1.05, 0.95) rotate(2deg); }
+    50% { transform: scale(0.95, 1.08) rotate(-3deg); }
+    75% { transform: scale(1.03, 0.97) rotate(3deg); }
+  }
+
+  .glow{
+    position: absolute;
+    top: -76px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,190,90,0.35), transparent 70%);
+    opacity: 0;
+    animation: glowIn 0.6s ease-out 1.7s forwards;
+    pointer-events: none;
+  }
+  @keyframes glowIn{ to{ opacity: 1; } }
+
+  /* ---------- TEXT ---------- */
+  .message{
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    color: var(--text-glow);
+    text-align: center;
+    text-shadow: 0 0 18px rgba(255, 190, 220, 0.35);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35em;
+    max-width: 90vw;
+    min-height: 3.4rem;
+  }
+
+  .message .word{
+    opacity: 0;
+    display: inline-block;
+    transform: translateY(14px) scale(0.9);
+    animation: wordIn 0.5s ease-out forwards;
+  }
+
+  @keyframes wordIn{
+    to{ opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* confetti */
+  .confetti{
+    position: fixed;
+    top: -10px;
+    width: 8px;
+    height: 14px;
+    opacity: 0.9;
+    animation: fall linear forwards;
+    z-index: 1;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(540deg); opacity: 0.3; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .layer, .flame, .word, .plate, .candle-wrap, .glow{
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="scene">
+  <div class="cake-wrap">
+    <div class="glow"></div>
+    <div class="candle-wrap" id="candleWrap">
+      <div class="flame"></div>
+      <div class="wick"></div>
+      <div class="candle"></div>
+    </div>
+    <div class="cake" id="cake">
+      <div class="layer layer1"><div class="frosting"></div></div>
+      <div class="layer layer2"><div class="frosting"></div></div>
+      <div class="layer layer3"><div class="frosting"></div><div class="drip"></div></div>
+    </div>
+    <div class="plate"></div>
+  </div>
+
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+  // background stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 45; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+    starsContainer.appendChild(s);
+  }
+
+  // trigger cake layers falling
+  const cake = document.getElementById('cake');
+  cake.querySelectorAll('.layer').forEach(layer => layer.classList.add('drop'));
+
+  // light the candle after layers land
+  const candleWrap = document.getElementById('candleWrap');
+  setTimeout(() => candleWrap.classList.add('lit'), 1400);
+
+  // word-by-word reveal
+  const text = "happy birthday my beloved!";
+  const words = text.split(' ');
+  const messageEl = document.getElementById('message');
+
+  const START_DELAY = 2300;   // wait for cake + candle
+  const WORD_GAP = 420;       // ms between words
+
+  words.forEach((word, i) => {
+    const span = document.createElement('span');
+    span.className = 'word';
+    span.textContent = word;
+    span.style.animationDelay = (START_DELAY + i * WORD_GAP) + 'ms';
+    messageEl.appendChild(span);
+  });
+
+  // confetti burst once the message finishes
+  const confettiColors = ['#c3576c', '#d3a75c', '#fdf6ea', '#9c3347', '#6f1d2b'];
+  const totalTextTime = START_DELAY + words.length * WORD_GAP + 300;
+
+  function launchConfetti() {
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      c.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  setTimeout(launchConfetti, totalTextTime);
+</script>
+
+</body>
+</html>
+```
+
+ 
